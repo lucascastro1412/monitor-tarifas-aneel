@@ -576,3 +576,41 @@ def sensibilidade_inadimplencia(credito: float, desconto: float, fatura_dist: fl
     """Gerador, fee e comissao por cliente/mes de 0% a 25% de inadimplencia (passo 5 p.p.)."""
     return [cascata_simples(credito, desconto, fatura_dist, i, fee_pct, custo_operacao, canal, comissao_pct,
                             comissao_pagador) for i in inads]
+
+
+# ---------------------------------------------------------------- beneficios para o Gerador (proposta_asset.html)
+
+def beneficio_fiscal_kwh(valor_compensado: float, tusd: float, te: float, fio_b_efetivo: float = 0.0) -> float:
+    """Beneficio fiscal por kWh (mesma definicao do painel): valor compensado - (tarifa sem impostos - Fio B efetivo),
+    tarifa sem impostos = TUSD + TE; todos na mesma unidade. GD I: Fio B efetivo = 0."""
+    return valor_compensado - (tusd + te - fio_b_efetivo)
+
+
+def beneficio_fiscal_gerador(beneficio: float, desconto: float, inadimplencia: float, fee_pct: float,
+                             comissao_pct: float = 0.0, comissao_pagador: str = "gerador") -> dict:
+    """Quanto do beneficio fiscal contido no credito (R$/cliente/mes) chega ao Gerador pela cascata:
+    gerador = bf x (1 - desconto) x (1 - inadimplencia) - fee % x bf x (1 - desconto) [- comissao % x bf x (1 - desconto),
+    so quando a comissao e paga pelo Gerador]. A Thopen nao tem participacao propria no beneficio fiscal
+    (= variacao do Gerador na cascata_simples quando o credito muda em bf)."""
+    if comissao_pagador not in COMISSAO_PAGADOR:
+        raise ValueError("comissao_pagador: gerador ou thopen")
+    f = beneficio * (1.0 - desconto)
+    com = comissao_pct * f if comissao_pagador == "gerador" else 0.0
+    return {"total": beneficio, "desconto": beneficio - f, "faturado": f, "perda": f * inadimplencia,
+            "fee": fee_pct * f, "comissao": com, "gerador": f * (1.0 - inadimplencia) - fee_pct * f - com}
+
+
+def beneficios_gerador(c: dict, ativos: Optional[float] = None) -> dict:
+    """Indicadores de uma cascata_simples: participacao do Gerador e do fee no valor arrecadado e ganho do Gerador a
+    cada 1 p.p. a menos de inadimplencia (= 1% do valor faturado ao cliente; o fee nao muda). ativos = clientes ativos
+    da usina (None: por cliente)."""
+    arr = c["arrecadacao"]
+    up = 0.01 * c["bruto"]
+    return {"participacao_gerador": c["gerador"] / arr if arr else None, "participacao_fee": c["fee"] / arr if arr else None,
+            "ganho_pp": up, "ganho_pp_usina": up * ativos if ativos else None}
+
+
+def ganho_reajuste(proj: dict) -> float:
+    """Upside do reajuste tarifario no prazo: total do Gerador na projecao_simples - Gerador do ano 1 x prazo."""
+    anos = proj["anos"]
+    return proj["total_gerador"] - anos[0]["gerador"] * len(anos)

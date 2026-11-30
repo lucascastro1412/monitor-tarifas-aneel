@@ -65,6 +65,12 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
 #msg{font-size:12.5px;color:var(--vermelho);font-weight:600}
 .rodape{margin-top:18px;text-align:right;font-size:11.5px}
 .rodape a{color:var(--suave)}
+.ben-lista{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.ben-lista label{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}
+.ben-lista input{margin-top:3px}
+.ben-extra{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--suave)}
+.ben-extra textarea{width:100%;min-height:70px;padding:7px 9px;border:1px solid var(--borda);border-radius:7px;font:inherit;color:var(--texto);resize:vertical}
+.interno{color:#7A5600;font-weight:600}
 @media (max-width:640px){header{padding:18px 16px 0}header h1{font-size:18px}.campos input[type=text],.campos input[type=date]{width:100%}.campos label{flex:1 1 140px}}
 </style>
 </head>
@@ -77,6 +83,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
   </div>
   <nav class="abas">
     <a href="#s-premissas">Premissas</a>
+    <a href="#s-ben">Benefícios</a>
     <a href="#s-kwh">Valores por kWh</a>
     <a href="#s-cascata">Cascata</a>
     <a href="#s-proj">Projeção</a>
@@ -156,39 +163,62 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
 </section>
 
 <div id="saida">
+<section id="s-ben" class="card">
+  <h2>2. Benefícios para o Gerador</h2>
+  <div class="grid quatro" id="ben-kpis"></div>
+  <h3>O que o Gerador recebe</h3>
+  <div class="tab"><table id="t-ben"></table></div>
+  <div id="ben-nota" class="nota"></div>
+  <h3>Indicadores</h3>
+  <div class="tab"><table id="t-ben-ind"></table></div>
+  <h3>Por que fechar neste modelo</h3>
+  <p class="mut" style="margin:0">Marque os pontos que entram no PDF e no Excel.</p>
+  <div class="ben-lista" id="ben-lista">
+    <label><input type="checkbox" id="f-b1" checked><span>Gestão completa da comercialização: captação, contratos, faturamento via ACER, cobrança e atendimento aos clientes.</span></label>
+    <label><input type="checkbox" id="f-b2" checked><span>Sem investimento em estrutura comercial e de cobrança: o Gerador não precisa de equipe nem sistemas.</span></label>
+    <label><input type="checkbox" id="f-b3" checked><span>Benefício fiscal integral no resultado do Gerador.</span></label>
+    <label><input type="checkbox" id="f-b4" checked><span>Remuneração da Thopen previsível e transparente: % da energia faturada com desconto mais custo fixo por UC, sem participação no benefício fiscal.</span></label>
+    <label><input type="checkbox" id="f-b5" checked><span>Todo o ganho de eficiência fica com o Gerador: menor inadimplência e reajustes tarifários aumentam o repasse.</span></label>
+    <label><input type="checkbox" id="f-b6" checked><span>Transparência: relatório mensal por usina, auditoria e conta segregada.</span></label>
+    <label><input type="checkbox" id="f-b7" checked><span>Conformidade regulatória: operação do SCEE e da associação conforme a Lei 14.300 e a REN 1.059.</span></label>
+    <label><input type="checkbox" id="f-b8" checked><span id="t-b8">Desconto ao cliente com faixa pré-acordada (entra só com o desconto máximo ao cliente preenchido).</span></label>
+  </div>
+  <label class="ben-extra">Benefícios adicionais (um por linha)<textarea id="f-bextra" rows="3"></textarea></label>
+</section>
+
 <section id="s-kwh" class="card">
-  <h2>2. Tarifas e valores por kWh</h2>
+  <h2>3. Tarifas e valores por kWh</h2>
   <div class="grid quatro" id="kpis"></div>
   <div class="tab" style="margin-top:12px"><table id="t-kwh"></table></div>
   <div id="kwh-nota" class="nota"></div>
 </section>
 
 <section id="s-cascata" class="card">
-  <h2>3. Cascata de pagamentos</h2>
+  <h2>4. Cascata de pagamentos</h2>
   <div id="usina-info" class="mut" style="margin-bottom:8px"></div>
   <div class="tab"><table id="t-cascata"></table></div>
 </section>
 
 <section id="s-proj" class="card">
-  <h2>4. Projeção no prazo do contrato</h2>
+  <h2>5. Projeção no prazo do contrato</h2>
   <div id="proj-info" class="mut" style="margin-bottom:8px"></div>
   <div class="tab"><table id="t-proj"></table></div>
 </section>
 
 <section id="s-sens" class="card">
-  <h2>5. Sensibilidade à inadimplência</h2>
+  <h2>6. Sensibilidade à inadimplência</h2>
   <div class="tab"><table id="t-sens"></table></div>
   <div class="nota">O fee Thopen e a comissão de parceiro não mudam com a inadimplência (incidem sobre a energia faturada com desconto); a variação fica com o Gerador.</div>
 </section>
 
 <section id="s-clausulas" class="card">
-  <h2>6. Cláusulas essenciais</h2>
+  <h2>7. Cláusulas essenciais</h2>
   <div id="clausulas" class="clausulas"></div>
 </section>
 </div>
 
 <section id="s-exp" class="card">
-  <h2>7. Exportar</h2>
+  <h2>8. Exportar</h2>
   <div class="barra">
     <button class="btn pri" id="b-pdf" type="button">PDF proposta ao gerador</button>
     <button class="btn" id="b-xlsx" type="button">Exportar Excel</button>
@@ -234,6 +264,8 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
   // cenarios antigos (versao 1 a 5, pagina completa): fee % da proposta A e custo de operacao viram fee % e custo da operacao;
   // os demais termos daquela versao sao ignorados
   var MAPA_ANTIGO = {"f-pa": "f-fee", "f-op": "f-custo"};
+  // Por que fechar neste modelo: caixas de selecao (PDF e Excel) e texto livre; no cenario "1"/"0" e texto (ausente = padrao: marcado, vazio)
+  var BEN = ["f-b1", "f-b2", "f-b3", "f-b4", "f-b5", "f-b6", "f-b7", "f-b8"], BEN_EXTRA = "f-bextra";
 
   function lerNum(s) {
     var t = String(s == null ? "" : s).replace(/R\$|%|\s/g, "");
@@ -250,6 +282,8 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
   var J = null, pendDist = "";  // J = tarifas_asset.json (dados publicos do painel); pendDist = distribuidora salva antes da lista carregar
   function estado() {
     var o = {}; CAMPOS.forEach(function (id) { o[id] = $(id).value; });
+    BEN.forEach(function (id) { o[id] = $(id).checked ? "1" : "0"; });
+    o[BEN_EXTRA] = $(BEN_EXTRA).value;
     if (!J && pendDist) o["f-dist-sel"] = pendDist;
     return o;
   }
@@ -262,6 +296,8 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
         if ($(id).value !== (v || SEL[id]) && id !== "f-dist-sel") $(id).value = SEL[id];
       } else $(id).value = v;
     });
+    BEN.forEach(function (id) { var x = o ? o[id] : null; $(id).checked = !(x === "0" || x === 0 || x === false); });
+    $(BEN_EXTRA).value = o && o[BEN_EXTRA] != null ? String(o[BEN_EXTRA]) : "";
   }
   function migra(raw) {  // arquivo de cenario -> campos desta pagina (versao 6 direto; versoes 1 a 5 pelo MAPA_ANTIGO)
     var o = raw && raw.campos ? raw.campos : raw;
@@ -269,7 +305,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     var v = raw && raw.versao != null ? Number(raw.versao) : 0;
     if (v >= 6) return {campos: o, antigo: false};
     var r = {};
-    CAMPOS.forEach(function (id) { if (o[id] != null) r[id] = o[id]; });
+    CAMPOS.concat(BEN, [BEN_EXTRA]).forEach(function (id) { if (o[id] != null) r[id] = o[id]; });
     Object.keys(MAPA_ANTIGO).forEach(function (k) { var x = o[k]; if (x != null && String(x).trim() !== "") r[MAPA_ANTIGO[k]] = x; });
     var cred = lerNum(o["f-credito"]), cons = lerNum(o["f-consumo"]), fat = lerNum(o["f-fat"]);
     if (!String(r["f-tarifa"] || "").trim() && ok(cred) && ok(cons) && cons > 0) {  // so o credito bruto: tarifa = credito / consumo
@@ -360,13 +396,26 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
 
   // ---------------- conta (espelho de cascata_simples e projecao_simples em asset_management.py)
   // Q = {C: credito, d: desconto, Df: fatura da distribuidora, Rc: recorrencia do canal, p: fee %, co: custo da operacao,
-  //      cp: comissao de parceiro %, cq: quem paga a comissao ("g" Gerador, "t" Thopen)}, valores por cliente ativo/mes
+  //      cp: comissao de parceiro %, cq: quem paga a comissao ("g" Gerador, "t" Thopen), bf: beneficio fiscal contido no credito (opcional)},
+  // valores por cliente ativo/mes
   // arrecadacao = fatura + canal + fee liquido + comissao + gerador nos dois casos (comissao paga pela ACER na cascata)
+  // beneficio fiscal do Gerador (espelho de beneficio_fiscal_gerador): bf x (1 - desconto) x (1 - inadimplencia) - fee % x bf x (1 - desconto)
+  //   - comissao % x bf x (1 - desconto) quando paga pelo Gerador; a Thopen nao tem participacao propria no beneficio fiscal
   function cascata(Q, i) {
     var F = Q.C * (1 - Q.d), bruto = F + Q.Df, arr = bruto * (1 - i), feeP = Q.p * F, fee = feeP + Q.co;
-    var com = (Q.cp || 0) * F, peloGer = Q.cq !== "t";
+    var com = (Q.cp || 0) * F, peloGer = Q.cq !== "t", bf = Q.bf == null ? null : Q.bf, bfF = bf == null ? null : bf * (1 - Q.d);
     return {C: Q.C, desc: Q.C - F, F: F, Df: Q.Df, bruto: bruto, perda: bruto * i, arr: arr, vaz: Q.Df * i, Rc: Q.Rc,
-      feeP: feeP, co: Q.co, fee: fee, com: com, feeL: peloGer ? fee : fee - com, ger: arr - Q.Df - Q.Rc - fee - (peloGer ? com : 0), i: i};
+      feeP: feeP, co: Q.co, fee: fee, com: com, feeL: peloGer ? fee : fee - com, ger: arr - Q.Df - Q.Rc - fee - (peloGer ? com : 0), i: i,
+      bfT: bf, bfG: bf == null ? null : bfF * (1 - i) - Q.p * bfF - (peloGer ? (Q.cp || 0) * bfF : 0)};
+  }
+  // beneficio fiscal por kWh (dados publicos do painel): valor compensado - (tarifa sem impostos - Fio B efetivo), com
+  // tarifa sem impostos = TUSD + TE (mesma definicao do painel); base "tarifa com impostos": tarifa com impostos - (TUSD + TE)
+  function bfKwh(T, ano) {
+    if (!T || T.e.tusd == null || T.e.te == null) return null;
+    var u = (T.e.tusd + T.e.te) / 1000;
+    if (T.base === "v") return T.e.v_kwh != null ? T.e.v_kwh - u : null;
+    var x = tarAno(T.e, T.gd, ano);
+    return x && x.w != null ? x.w - (u - (x.fbe || 0) / 1000) : null;
   }
   function leitura() {
     var falta = [], inval = [], reg = [];
@@ -413,11 +462,13 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     return {ok: temFb, anos: out};
   }
   function projeta(U) {
-    var Q = U.Q, X = U.X, FB = fatoresFioB(U), anos = [], K = ["fee", "com", "feeL", "ger"], tot = {};
+    var Q = U.Q, X = U.X, FB = fatoresFioB(U), anos = [], K = ["fee", "com", "feeL", "ger", "arr", "desc"].concat(Q.bf != null ? ["bfT", "bfG"] : []), tot = {};
     K.forEach(function (k) { tot[k] = 0; tot[k + "V"] = 0; });
     for (var t = 0; t < X.prazo; t++) {
       var ft = Math.pow(1 + X.rt, t), fc = Math.pow(1 + X.rc, t), fb = FB.anos[t];
-      var r = cascata({C: Q.C * fb.f * ft, d: Q.d, Df: Q.Df * ft, Rc: Q.Rc * fc, p: Q.p, co: Q.co * fc, cp: Q.cp, cq: Q.cq}, Q.i);
+      var yk = Q.bf != null ? bfKwh(U.tar, X.ano + t) : null;
+      var r = cascata({C: Q.C * fb.f * ft, d: Q.d, Df: Q.Df * ft, Rc: Q.Rc * fc, p: Q.p, co: Q.co * fc, cp: Q.cp, cq: Q.cq,
+        bf: yk != null ? yk * Q.k * ft : (Q.bf != null ? Q.bf * ft : null)}, Q.i);
       var Nt = U.N ? Math.floor(U.N * Math.pow(1 - X.deg, t) + 1e-9) : null, at = Nt ? Nt * Q.w : 1;
       var lin = {t: t, ano: X.ano + t, pfb: fb.pfb, tarifa: fb.tk * ft, N: Nt, at: at, r: r};
       var dsc = X.taxa == null ? null : Math.pow(1 + X.taxa, t + 1);
@@ -447,6 +498,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     U = {Q: Q, X: X, cap: cap, N: cap.cli || null, tar: T, vc: T ? T.e.v_kwh : null,
       usina: txt("f-usina"), dist: txt("f-dist") || (T ? T.nome : ""), data: txt("f-data")};
     U.at = U.N ? U.N * Q.w : null;
+    Q.bfk = bfKwh(T, X.ano); Q.bf = Q.bfk != null ? Q.bfk * Q.k : null;
     U.r = cascata(Q, Q.i);
     U.proj = projeta(U);
     U.sens = uniq(INADS.concat([Q.i])).map(function (i) { return cascata(Q, i); });
@@ -463,7 +515,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     return c.t === "pct" ? pc(c.v) : c.t === "int" ? f0.format(c.v) : c.t === "n1" ? f1.format(c.v) : c.t === "n2" ? f2.format(c.v) : c.t === "n4" ? f4.format(c.v) : c.t === "brl4" ? brl4(c.v) : brl(c.v);
   }
   function cls(l, c) { l.cls = c; return l; }
-  function kwhLinhas(U) {
+  function kwhLinhas(U, ext) {
     var Q = U.Q, r = U.r, k = Q.k, L = [], kv = function (v) { return [N(v / k, "brl4"), N(v)]; };
     L.push(["Cliente"]);
     if (U.vc != null) L.push(["Tarifa cheia com tributos (referência da distribuidora)"].concat(kv(U.vc * k)));
@@ -471,29 +523,34 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
       ["Economia do cliente (crédito menos energia com desconto)"].concat(kv(r.desc)));
     L.push(["Fee Thopen"], ["Fee de " + pcc(Q.p) + " da energia faturada com desconto"].concat(kv(r.feeP)), ["Custo da operação"].concat(kv(r.co)),
       cls(["Fee Thopen total"].concat(kv(r.fee)), "tot"));
-    if (temCom(U)) {
-      L.push([comRot(Q)], [comDesc(Q)].concat(kv(r.com)));
-      if (Q.cq === "t") L.push(cls(["Fee líquido da Thopen (fee total - comissão)"].concat(kv(r.feeL)), "tot"));
+    if (comVis(U, ext)) {
+      L.push([comRot(Q) + intTag(U, ext)], [comDesc(Q)].concat(kv(r.com)));
+      if (liqVis(U, ext)) L.push(cls(["Fee líquido da Thopen (fee total - comissão)" + intTag(U, ext)].concat(kv(r.feeL)), "tot"));
     }
     L.push(["Gerador"], cls(["Gerador (saldo da cascata)"].concat(kv(r.ger)), "tot"));
     return L;
   }
   // comissao de parceiro: so aparece com % maior que zero
   function temCom(U) { return U.Q.cp > 0; }
+  // material do gerador (PDF e Excel, ext = true): comissao paga pela Thopen e fee liquido da Thopen ficam de fora;
+  // na tela aparecem marcados "uso interno"
+  function comVis(U, ext) { return temCom(U) && !(ext && U.Q.cq === "t"); }
+  function liqVis(U, ext) { return projLiq(U) && !ext; }
+  function intTag(U, ext) { return !ext && temCom(U) && U.Q.cq === "t" ? " (uso interno)" : ""; }
   function comRot(Q) { return "Comissão de parceiro" + (Q.parc ? " (" + Q.parc + ")" : ""); }
   function comPag(Q) { return Q.cq === "t" ? "paga pela Thopen (sai do fee)" : "paga pelo Gerador (sai do repasse)"; }
   function comDesc(Q) { return "Comissão de " + pcc(Q.cp) + " da energia faturada com desconto, " + comPag(Q); }
-  function kwhNota(U) {
+  function kwhNota(U, ext) {
     return "Consumo médio de " + f0.format(U.Q.k) + " kWh por cliente/mês: R$/kWh = R$ por cliente/mês / consumo médio. Tarifa compensável = crédito / consumo; tarifa do cliente = energia faturada com desconto / consumo." +
       " Gerador por kWh já descontados a fatura da distribuidora, a inadimplência de " + pcc(U.Q.i) + (U.Q.Rc ? ", a recorrência do canal" : "") +
       (temCom(U) && U.Q.cq !== "t" ? ", o fee Thopen e a comissão de parceiro." : " e o fee Thopen.") +
-      (temCom(U) && U.Q.cq === "t" ? " A comissão de parceiro é paga pela ACER a partir do fee Thopen e não altera o Gerador." : "");
+      (comVis(U, ext) && U.Q.cq === "t" ? " A comissão de parceiro (uso interno) é paga pela ACER a partir do fee Thopen e não altera o Gerador." : "");
   }
   function cascCab(U) {
     var c = ["Item", "R$ por cliente/mês"];
     return U.N ? c.concat(["Usina por mês (" + fp.format(U.at) + " clientes ativos)", "Usina por ano"]) : c;
   }
-  function cascLinhas(U) {
+  function cascLinhas(U, ext) {
     var r = U.r, Q = U.Q, at = U.at;
     var v = function (rot, x, c) { var l = [rot, N(x)]; if (at) l.push(N(x * at), N(x * at * 12)); return c ? cls(l, c) : l; };
     var base = [["Cliente e ACER"], v("Crédito de energia compensada (consumo x tarifa compensável)", r.C), v("(-) Desconto ao cliente (" + pcc(Q.d) + ")", -r.desc),
@@ -502,28 +559,28 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
       v("(-) Fatura da distribuidora paga pela ACER", -r.Df), v("(-) Recorrência do canal", -r.Rc),
       ["Fee Thopen (sênior)"], v("Fee de " + pcc(Q.p) + " da energia faturada com desconto", r.feeP), v("Custo da operação por UC", r.co), v("Fee Thopen total", r.fee, "tot")];
     var L = base;
-    if (temCom(U)) {
-      L.push([comRot(Q)]);
+    if (comVis(U, ext)) {
+      L.push([comRot(Q) + intTag(U, ext)]);
       if (Q.cq === "t") L.push(v("Comissão de " + pcc(Q.cp) + " da energia faturada com desconto, paga pela ACER a partir do fee Thopen", r.com),
-        v("Fee líquido da Thopen (fee total - comissão)", r.feeL, "tot"));
+        v("Fee líquido da Thopen (fee total - comissão)" + intTag(U, ext), r.feeL, "tot"));
       else L.push(v("(-) Comissão de " + pcc(Q.cp) + " da energia faturada com desconto, paga pelo Gerador", -r.com));
     }
     L.push(["Gerador"], v("Gerador (arrecadação - fatura da distribuidora - canal - fee Thopen" + (temCom(U) && Q.cq !== "t" ? " - comissão" : "") + ")", r.ger, "tot"));
     return L;
   }
-  function projCab(U) {
-    var u = U.proj.porCliente ? " (R$ por cliente ativo/ano)" : " (R$/ano na usina)";
+  function projCab(U, ext) {
+    var u = U.proj.porCliente ? " (R$ por cliente ativo/ano)" : " (R$/ano na usina)", it = intTag(U, ext);
     var c = ["Ano", "% Fio B", "Tarifa compensável (R$/kWh)", "Clientes ativos", "Fee Thopen (R$/cliente/mês)"];
-    if (temCom(U)) c.push("Comissão de parceiro (R$/cliente/mês)");
-    if (projLiq(U)) c.push("Fee líquido da Thopen (R$/cliente/mês)");
+    if (comVis(U, ext)) c.push("Comissão de parceiro (R$/cliente/mês)" + it);
+    if (liqVis(U, ext)) c.push("Fee líquido da Thopen (R$/cliente/mês)" + it);
     c.push("Gerador (R$/cliente/mês)", "Fee Thopen" + u);
-    if (temCom(U)) c.push("Comissão de parceiro" + u);
-    if (projLiq(U)) c.push("Fee líquido da Thopen" + u);
+    if (comVis(U, ext)) c.push("Comissão de parceiro" + u + it);
+    if (liqVis(U, ext)) c.push("Fee líquido da Thopen" + u + it);
     return c.concat(["Gerador" + u]);
   }
   function projLiq(U) { return temCom(U) && U.Q.cq === "t"; }
-  function projLinhas(U) {
-    var P = U.proj, com = temCom(U), liq = projLiq(U);
+  function projLinhas(U, ext) {
+    var P = U.proj, com = comVis(U, ext), liq = liqVis(U, ext);
     var anual = function (o) { var a = [N(o.fee)]; if (com) a.push(N(o.com)); if (liq) a.push(N(o.feeL)); return a.concat([N(o.ger)]); };
     var vaz = 6 + (com ? 1 : 0) + (liq ? 1 : 0), branco = function (rot) { var a = [rot]; for (var j = 1; j < vaz; j++) a.push(""); return a; };
     var L = P.anos.map(function (l) {
@@ -537,29 +594,29 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     if (T.feeV != null) L.push(cls(branco("VPL a " + pc(U.X.taxa) + " a.a.").concat(anual({fee: T.feeV, com: T.comV, feeL: T.feeLV, ger: T.gerV})), "tot"));
     return L;
   }
-  function projTexto(U) {
+  function projTexto(U, ext) {
     var X = U.X, T = U.tar, ipc = function (v, pad) { return pc(v) + " a.a." + (pad ? (X.ipca != null ? " (IPCA 12 meses)" : " (IPCA indisponível)") : ""); };
     return "Prazo de " + X.prazo + " anos a partir de " + X.ano + ". Tarifa e fatura da distribuidora reajustadas em " + ipc(X.rt, X.rtPad) + "; custo da operação e recorrência do canal em " + ipc(X.rc, X.rcPad) +
-      ". O fee %" + (temCom(U) ? " e a comissão de parceiro acompanham" : " acompanha") + " a energia faturada com desconto (reajuste da tarifa e Fio B). " +
+      ". O fee %" + (comVis(U, ext) ? " e a comissão de parceiro acompanham" : " acompanha") + " a energia faturada com desconto (reajuste da tarifa e Fio B). " +
       (U.proj.fioB ? GDN[T.gd] + " em " + T.nome + ": o Fio B efetivo sobe pela Lei 14.300 (2026 60%, 2027 75%, 2028 90%, 2029 em diante 100%) e reduz a tarifa compensável." :
         T ? (T.gd === "I" ? "GD I: sem Fio B, a tarifa só segue o reajuste." : "Fio B SCEE indisponível: a tarifa só segue o reajuste.") :
         "Sem distribuidora da lista: o Fio B não é escalonado; a tarifa só segue o reajuste.") +
       (X.deg ? " Degradação de " + pc(X.deg) + " a.a. na capacidade." : "") + " Consumo por cliente e inadimplência constantes." +
       (U.proj.porCliente ? " Sem capacidade da usina: valores por cliente ativo." : "") + (X.taxa != null ? " VPL com fluxos no fim de cada ano." : "");
   }
-  function sensCab(U) {
-    var com = temCom(U), liq = projLiq(U), c = ["Inadimplência", "Fee Thopen (R$/cliente/mês)"];
-    if (com) c.push("Comissão de parceiro (R$/cliente/mês)");
-    if (liq) c.push("Fee líquido da Thopen (R$/cliente/mês)");
+  function sensCab(U, ext) {
+    var com = comVis(U, ext), liq = liqVis(U, ext), it = intTag(U, ext), c = ["Inadimplência", "Fee Thopen (R$/cliente/mês)"];
+    if (com) c.push("Comissão de parceiro (R$/cliente/mês)" + it);
+    if (liq) c.push("Fee líquido da Thopen (R$/cliente/mês)" + it);
     c.push("Gerador (R$/cliente/mês)", "Gerador (R$/kWh)");
     if (!U.N) return c;
     c.push("Fee Thopen na usina (R$/mês)");
-    if (com) c.push("Comissão de parceiro na usina (R$/mês)");
-    if (liq) c.push("Fee líquido da Thopen na usina (R$/mês)");
+    if (com) c.push("Comissão de parceiro na usina (R$/mês)" + it);
+    if (liq) c.push("Fee líquido da Thopen na usina (R$/mês)" + it);
     return c.concat(["Gerador na usina (R$/mês)"]);
   }
-  function sensLinhas(U) {
-    var com = temCom(U), liq = projLiq(U);
+  function sensLinhas(U, ext) {
+    var com = comVis(U, ext), liq = liqVis(U, ext);
     return U.sens.map(function (r) {
       var l = [N(r.i, "pct"), N(r.fee)];
       if (com) l.push(N(r.com));
@@ -580,7 +637,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     L.push({tit: "Fee sênior na cascata", txt: "A ACER arrecada do cliente, paga a fatura da distribuidora, a recorrência do canal e o fee Thopen, nesta ordem, e repassa o saldo ao Gerador. O fee é pago antes do repasse; inadimplência e fatura da distribuidora não paga ficam no repasse ao Gerador."});
     L.push({tit: "Base de cálculo do fee", txt: "Fee de " + pcc(Q.p) + " sobre a energia faturada com desconto ao cliente (premissa: " + brl(U.r.F) + " por cliente/mês), devido independentemente do valor arrecadado, mais custo da operação de " +
       brl(Q.co) + " por UC ativa por mês. Fee total na premissa: " + brl(U.r.fee) + " por cliente/mês."});
-    if (temCom(U)) L.push({tit: "Comissão de parceiro", txt: "Comissão de parceiro" + (Q.parc ? " (" + Q.parc + ")" : "") + ": " + pcc(Q.cp) + " da energia faturada com desconto, " +
+    if (temCom(U)) L.push({tit: "Comissão de parceiro", interno: Q.cq === "t", txt: "Comissão de parceiro" + (Q.parc ? " (" + Q.parc + ")" : "") + ": " + pcc(Q.cp) + " da energia faturada com desconto, " +
       (Q.cq === "t" ? "paga pela Thopen: a ACER paga a comissão a partir do fee Thopen, sem alterar o repasse ao Gerador (fee líquido da Thopen na premissa: " + brl(U.r.feeL) + " por cliente/mês)"
         : "paga pelo Gerador: a ACER paga a comissão na cascata e a desconta do repasse ao Gerador") +
       ". Premissa: " + brl(U.r.com) + " por cliente/mês; acompanha a energia faturada com desconto e não varia com a inadimplência."});
@@ -600,7 +657,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     return "Usina com " + f0.format(U.N) + " clientes de capacidade (" + f0.format(C.comp * 1000) + " kWh compensados por mês / " + f0.format(U.Q.k) + " kWh por cliente) e ocupação de " +
       pcc(U.Q.w) + ": " + fp.format(U.at) + " clientes ativos.";
   }
-  function premLinhas(U) {
+  function premLinhas(U, ext) {
     var Q = U.Q, X = U.X, C = U.cap, T = U.tar, L = [];
     L.push(["Identificação"], ["Usina / gerador", U.usina || "-"], ["Distribuidora", U.dist || "-"], ["Data", U.data ? dataBr(U.data) : "-"]);
     L.push(["Tarifa"]);
@@ -621,8 +678,8 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     L.push(["Cliente"], ["Consumo médio (kWh/cliente/mês)", N(Q.k, "int")], ["Desconto ao cliente", N(Q.d, "pct")], ["Fatura da distribuidora repassada (R$/cliente/mês)", N(Q.Df)],
       ["Inadimplência", N(Q.i, "pct")], ["Recorrência do canal (R$/cliente/mês)", N(Q.Rc)]);
     L.push(["Fee Thopen"], ["Fee (% da energia faturada com desconto)", N(Q.p, "pct")], ["Custo da operação (R$/UC/mês)", N(Q.co)]);
-    if (temCom(U)) {
-      L.push(["Comissão de parceiro"], ["Comissão do parceiro (% da energia faturada com desconto)", N(Q.cp, "pct")]);
+    if (comVis(U, ext)) {
+      L.push(["Comissão de parceiro" + intTag(U, ext)], ["Comissão do parceiro (% da energia faturada com desconto)", N(Q.cp, "pct")]);
       if (Q.parc) L.push(["Parceiro", Q.parc]);
       L.push(["Quem paga a comissão", Q.cq === "t" ? "Thopen (sai do fee)" : "Gerador (sai do repasse)"]);
     }
@@ -630,16 +687,84 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     if (X.taxa != null) L.push(["Taxa para VPL", N(X.taxa, "pct")]);
     return L;
   }
-  // secoes comuns ao Excel e ao PDF: {nome (aba), tit, blocos [{tit, cab, linhas, nota}]}
-  function secoes(U) {
+  // ---------------- Beneficios para o Gerador (tela, PDF e Excel; espelho de beneficio_fiscal_gerador, beneficios_gerador e ganho_reajuste)
+  function benCalc(U) {
+    var Q = U.Q, r = U.r, P = U.proj, at = U.at || 1, f0i = cascata(Q, 0), f25 = cascata(Q, 0.25);
+    return {at: at, up: 0.01 * r.bruto, fee0: f0i.fee, fee25: f25.fee, partG: r.arr ? r.ger / r.arr : null, partF: r.arr ? r.fee / r.arr : null,
+      reaj: P.tot.ger - P.anos[0].ger * U.X.prazo, bf: Q.bf != null && r.bfT != null};
+  }
+  function benCab(U) {
+    var c = ["Item", "R$ por cliente/mês"], P = U.proj;
+    if (U.N) c.push("Usina por mês", "Usina por ano");
+    c.push("Total em " + U.X.prazo + " anos" + (P.porCliente ? " (por cliente ativo)" : " (usina)"));
+    if (P.tot.gerV != null) c.push("VPL a " + pc(U.X.taxa) + " a.a.");
+    return c;
+  }
+  function benLinhas(U) {
+    var r = U.r, Q = U.Q, at = U.at, T = U.proj.tot, B = benCalc(U);
+    var v = function (rot, k, c) { var x = r[k], l = [rot, N(x)]; if (at) l.push(N(x * at), N(x * at * 12)); l.push(N(T[k])); if (T.gerV != null) l.push(N(T[k + "V"])); return c ? cls(l, c) : l; };
+    var L = [["Repasse"], v("Valor arrecadado pela ACER", "arr"), v("Repasse ao Gerador (receita líquida)", "ger", "tot"),
+      v("Fee Thopen total (" + pcc(Q.p) + " da energia faturada com desconto + custo da operação)", "fee")];
+    if (temCom(U) && Q.cq !== "t") L.push(v("Comissão de parceiro paga pelo Gerador (" + pcc(Q.cp) + ")", "com"));
+    if (B.bf) L.push(["Benefício fiscal"], v("Benefício fiscal total (tributos evitados no valor compensado)", "bfT"), v("Benefício fiscal que fica com o Gerador", "bfG", "tot"));
+    L.push(["Clientes"], v("Economia gerada aos clientes (desconto de " + pcc(Q.d) + ")", "desc"));
+    return L;
+  }
+  function benInd(U) {
+    var r = U.r, Q = U.Q, X = U.X, C = U.cap, B = benCalc(U), L = [];
+    L.push(["Repasse"], ["Repasse ao Gerador por kWh compensado", N(r.ger / Q.k, "brl4"), "repasse por cliente/mês / consumo médio de " + f0.format(Q.k) + " kWh"],
+      ["Participação do Gerador no valor arrecadado", N(B.partG, "pct"), "repasse ao Gerador / arrecadação da ACER"],
+      ["Fee Thopen no valor arrecadado", N(B.partF, "pct"), "fee total / arrecadação da ACER: parcela pequena do valor arrecadado"]);
+    if (B.bf) L.push(["Benefício fiscal"], ["Benefício fiscal por kWh", N(Q.bfk, "brl4"), U.tar.base === "v" ? "tarifa com impostos - tarifa sem impostos (TUSD + TE)" :
+        "valor compensado - (tarifa sem impostos - Fio B efetivo), " + GDN[U.tar.gd] + " em " + X.ano],
+      ["Parte do benefício fiscal que fica com o Gerador", N(r.bfG / r.bfT, "pct"), "a Thopen não fica com parte do benefício fiscal: ele permanece no resultado do Gerador"]);
+    L.push(["Previsibilidade do custo"], ["Fee Thopen com 0% de inadimplência (R$/cliente/mês)", N(B.fee0), "fórmula fixa: " + pcc(Q.p) + " da energia faturada com desconto + " + brl(Q.co) + " por UC ativa/mês"],
+      ["Fee Thopen com 25% de inadimplência (R$/cliente/mês)", N(B.fee25), "o custo de gestão não cresce com a inadimplência"]);
+    L.push(["Upside que fica com o Gerador"], ["Ganho a cada 1 p.p. a menos de inadimplência (R$/cliente/mês)", N(B.up), "1% do valor faturado ao cliente (energia com desconto + fatura da distribuidora)"]);
+    if (U.at) L.push(["Ganho a cada 1 p.p. a menos de inadimplência (R$/mês na usina)", N(B.up * U.at), fp.format(U.at) + " clientes ativos"]);
+    L.push(["Ganho com reajuste tarifário em " + X.prazo + " anos" + (U.proj.porCliente ? " (por cliente ativo)" : " (usina)"), N(B.reaj),
+      "total do Gerador no prazo - ano 1 x " + X.prazo + " anos (reajuste de " + pc(X.rt) + " a.a." + (U.proj.fioB ? ", já líquido do aumento do Fio B" : "") + (X.deg ? " e da degradação" : "") + ")"]);
+    L.push(["Energia e clientes"]);
+    if (C.g != null) L.push(["Energia gerada (MWh/mês)", N(C.g, "n2"), C.direto ? "informada" : "potência x produtividade"], ["Energia compensada (MWh/mês)", N(C.comp, "n2"), pcc(C.pc) + " da geração"]);
+    if (U.N) L.push(["Clientes atendidos (capacidade)", N(U.N, "int"), "energia compensada / consumo médio"], ["Clientes ativos", N(U.at, "n1"), "ocupação de " + pcc(Q.w)]);
+    L.push(["Economia gerada aos clientes" + (U.at ? " (R$/mês, todos os clientes)" : " (R$/cliente/mês)"), N(r.desc * B.at), brl(r.desc) + " por cliente/mês: argumento de venda da energia da usina"]);
+    return L;
+  }
+  function benNota(U) {
+    var Q = U.Q;
+    if (Q.bf == null) return "Benefício fiscal: escolha a distribuidora na lista (dados públicos da ANEEL) para calcular quanto do benefício fiscal fica com o Gerador.";
+    return "Benefício fiscal = tributos evitados contidos no valor compensado (" + brl4(Q.bfk) + "/kWh em " + U.X.ano + (U.tar.base === "m" ? "; referência pelo valor compensado da distribuidora, tarifa manual" : "") +
+      "). A Thopen não fica com parte do benefício fiscal: ele permanece no resultado do Gerador. Parte do Gerador = benefício fiscal x (1 - desconto) x (1 - inadimplência) - fee % x benefício fiscal x (1 - desconto)" +
+      (temCom(U) && Q.cq !== "t" ? " - comissão % x benefício fiscal x (1 - desconto)" : "") + ". Totais no prazo com o reajuste da tarifa e o Fio B de cada ano.";
+  }
+  function benLista(U) {
+    var dm = n("f-descmax"), L = [];
+    BEN.forEach(function (id) {
+      if (!$(id).checked) return;
+      if (id === "f-b8") { if (ok(dm)) L.push("Desconto ao cliente com faixa pré-acordada: até " + pcc(dm) + "; descontos acima exigem aprovação prévia do Gerador."); return; }
+      L.push($(id).parentNode.textContent.trim());
+    });
+    String($(BEN_EXTRA).value || "").split(/\r?\n/).forEach(function (t) { t = t.trim(); if (t) L.push(t); });
+    return L;
+  }
+  function sensNota(U, ext) {
+    return "O fee Thopen" + (comVis(U, ext) ? " e a comissão de parceiro não mudam" : " não muda") + " com a inadimplência (incide" + (comVis(U, ext) ? "m" : "") +
+      " sobre a energia faturada com desconto); a variação fica com o Gerador.";
+  }
+  // secoes comuns ao Excel e ao PDF: {nome (aba), tit, blocos [{tit, cab, linhas, nota, lista}]}; ext = material do gerador (PDF e Excel)
+  function secoes(U, ext) {
+    var ben = [{tit: "O que o Gerador recebe", cab: benCab(U), linhas: benLinhas(U), nota: benNota(U)}, {tit: "Indicadores", cab: ["Indicador", "Valor", "Detalhe"], linhas: benInd(U)}];
+    var lista = benLista(U);
+    if (lista.length) ben.push({tit: "Por que fechar neste modelo", lista: lista});
     return [
-      {nome: "Premissas", tit: "Premissas", blocos: [{cab: ["Item", "Valor"], linhas: premLinhas(U)}]},
-      {nome: "Valores por kWh", tit: "Tarifas e valores por kWh", blocos: [{cab: ["Item", "R$/kWh", "R$ por cliente/mês"], linhas: kwhLinhas(U), nota: kwhNota(U)}]},
-      {nome: "Cascata", tit: "Cascata de pagamentos", blocos: [{cab: cascCab(U), linhas: cascLinhas(U), nota: usinaTexto(U)}]},
-      {nome: "Projeção", tit: "Projeção no prazo do contrato", blocos: [{cab: projCab(U), linhas: projLinhas(U), nota: projTexto(U)}]},
-      {nome: "Sensibilidade", tit: "Sensibilidade à inadimplência", blocos: [{cab: sensCab(U), linhas: sensLinhas(U),
-        nota: "O fee Thopen e a comissão de parceiro não mudam com a inadimplência (incidem sobre a energia faturada com desconto); a variação fica com o Gerador."}]},
-      {nome: "Cláusulas", tit: "Cláusulas essenciais", blocos: [{cab: ["Cláusula", "Texto"], linhas: U.claus.map(function (c) { return [c.tit, c.txt]; })}]}
+      {nome: "Premissas", tit: "Premissas", blocos: [{cab: ["Item", "Valor"], linhas: premLinhas(U, ext)}]},
+      {nome: "Benefícios ao Gerador", tit: "Benefícios para o Gerador", blocos: ben},
+      {nome: "Valores por kWh", tit: "Tarifas e valores por kWh", blocos: [{cab: ["Item", "R$/kWh", "R$ por cliente/mês"], linhas: kwhLinhas(U, ext), nota: kwhNota(U, ext)}]},
+      {nome: "Cascata", tit: "Cascata de pagamentos", blocos: [{cab: cascCab(U), linhas: cascLinhas(U, ext), nota: usinaTexto(U)}]},
+      {nome: "Projeção", tit: "Projeção no prazo do contrato", blocos: [{cab: projCab(U, ext), linhas: projLinhas(U, ext), nota: projTexto(U, ext)}]},
+      {nome: "Sensibilidade", tit: "Sensibilidade à inadimplência", blocos: [{cab: sensCab(U, ext), linhas: sensLinhas(U, ext), nota: sensNota(U, ext)}]},
+      {nome: "Cláusulas", tit: "Cláusulas essenciais", blocos: [{cab: ["Cláusula", "Texto"],
+        linhas: U.claus.filter(function (c) { return !(ext && c.interno); }).map(function (c) { return [c.tit, c.txt]; })}]}
     ];
   }
 
@@ -659,19 +784,29 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     var r = U.r, k = U.Q.k, P = U.proj;
     var ks = kpi("Fee Thopen", brl(r.fee) + " por cliente/mês", brl4(r.fee / k) + "/kWh" + (U.N ? "; " + brl(r.fee * U.at * 12) + " por ano na usina" : "")) +
       kpi("Gerador", brl(r.ger) + " por cliente/mês", brl4(r.ger / k) + "/kWh" + (U.N ? "; " + brl(r.ger * U.at * 12) + " por ano na usina" : "")) +
-      (temCom(U) ? kpi(comRot(U.Q), brl(r.com) + " por cliente/mês", brl4(r.com / k) + "/kWh; " + comPag(U.Q) + (U.N ? "; " + brl(r.com * U.at) + " por mês na usina" : "")) : "") +
-      (projLiq(U) ? kpi("Fee líquido da Thopen", brl(r.feeL) + " por cliente/mês", brl4(r.feeL / k) + "/kWh" + (U.N ? "; " + brl(r.feeL * U.at) + " por mês na usina" : "")) : "") +
+      (temCom(U) ? kpi(comRot(U.Q) + intTag(U, false), brl(r.com) + " por cliente/mês", brl4(r.com / k) + "/kWh; " + comPag(U.Q) + (U.N ? "; " + brl(r.com * U.at) + " por mês na usina" : "")) : "") +
+      (projLiq(U) ? kpi("Fee líquido da Thopen (uso interno)", brl(r.feeL) + " por cliente/mês", brl4(r.feeL / k) + "/kWh" + (U.N ? "; " + brl(r.feeL * U.at) + " por mês na usina" : "")) : "") +
       kpi("Fee Thopen em " + U.X.prazo + " anos", brl(P.tot.fee), P.porCliente ? "por cliente ativo" : "na usina") +
       kpi("Gerador em " + U.X.prazo + " anos", brl(P.tot.ger), P.porCliente ? "por cliente ativo" : "na usina");
     $("kpis").innerHTML = ks;
-    $("t-kwh").innerHTML = tabHtml(["Item", "R$/kWh", "R$ por cliente/mês"], kwhLinhas(U));
-    $("kwh-nota").textContent = kwhNota(U);
+    var B = benCalc(U), un = U.N ? " por mês na usina" : " por cliente/mês";
+    $("ben-kpis").innerHTML = kpi("Repasse ao Gerador", brl(r.ger * B.at) + un, brl4(r.ger / k) + "/kWh compensado") +
+      kpi("Participação do Gerador", pc(B.partG) + " do valor arrecadado", "fee Thopen: " + pc(B.partF) + " do valor arrecadado") +
+      (B.bf ? kpi("Benefício fiscal do Gerador", brl(r.bfG * B.at) + un, "de " + brl(r.bfT * B.at) + " de benefício fiscal total") : "") +
+      kpi("Ganho por 1 p.p. a menos de inadimplência", brl(B.up * B.at) + un, "o fee não muda: " + brl(B.fee0) + " com 0% e " + brl(B.fee25) + " com 25%");
+    $("t-ben").innerHTML = tabHtml(benCab(U), benLinhas(U));
+    $("ben-nota").textContent = benNota(U);
+    $("t-ben-ind").innerHTML = tabHtml(["Indicador", "Valor", "Detalhe"], benInd(U));
+    $("t-b8").textContent = ok(n("f-descmax")) ? "Desconto ao cliente com faixa pré-acordada: até " + pcc(n("f-descmax")) + "; descontos acima exigem aprovação prévia do Gerador."
+      : "Desconto ao cliente com faixa pré-acordada (entra só com o desconto máximo ao cliente preenchido).";
+    $("t-kwh").innerHTML = tabHtml(["Item", "R$/kWh", "R$ por cliente/mês"], kwhLinhas(U, false));
+    $("kwh-nota").textContent = kwhNota(U, false);
     $("usina-info").textContent = usinaTexto(U);
-    $("t-cascata").innerHTML = tabHtml(cascCab(U), cascLinhas(U));
-    $("proj-info").textContent = projTexto(U);
-    $("t-proj").innerHTML = tabHtml(projCab(U), projLinhas(U));
-    $("t-sens").innerHTML = tabHtml(sensCab(U), sensLinhas(U));
-    $("clausulas").innerHTML = "<ol>" + U.claus.map(function (c) { return "<li><b>" + esc(c.tit) + ".</b> " + esc(c.txt) + "</li>"; }).join("") + "</ol>";
+    $("t-cascata").innerHTML = tabHtml(cascCab(U), cascLinhas(U, false));
+    $("proj-info").textContent = projTexto(U, false);
+    $("t-proj").innerHTML = tabHtml(projCab(U, false), projLinhas(U, false));
+    $("t-sens").innerHTML = tabHtml(sensCab(U, false), sensLinhas(U, false));
+    $("clausulas").innerHTML = "<ol>" + U.claus.map(function (c) { return "<li><b>" + esc(c.tit) + (c.interno ? ' <span class="interno">(uso interno)</span>' : "") + ".</b> " + esc(c.txt) + "</li>"; }).join("") + "</ol>";
   }
 
   // ---------------- Excel (SheetJS carregado sob demanda)
@@ -699,7 +834,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
       row.forEach(function (c, j) { if (c && typeof c === "object") { lin.push(c.v); fm.push([r, j, c.t]); } else lin.push(c == null ? "" : c); });
       aoa.push(lin); };
     add([sec.tit]); add([]);
-    sec.blocos.forEach(function (b) { if (b.tit) add([b.tit]); if (b.cab) add(b.cab); b.linhas.forEach(add); if (b.nota) add([b.nota]); add([]); });
+    sec.blocos.forEach(function (b) { if (b.tit) add([b.tit]); if (b.cab) add(b.cab); (b.linhas || []).forEach(add); (b.lista || []).forEach(function (t) { add(["• " + t]); }); if (b.nota) add([b.nota]); add([]); });
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     fm.forEach(function (f) { var c = ws[XLSX.utils.encode_cell({r: f[0], c: f[1]})]; if (c) { c.t = "n"; c.z = FMT[f[2]] || FMT.n2; } });
     var larg = [];
@@ -709,7 +844,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
   }
   function montaExcel(U) {
     var wb = XLSX.utils.book_new();
-    secoes(U).forEach(function (s) { XLSX.utils.book_append_sheet(wb, planilha(s), s.nome); });
+    secoes(U, true).forEach(function (s) { XLSX.utils.book_append_sheet(wb, planilha(s), s.nome); });
     wb.Props = {Title: "Proposta Asset Management", Author: "Thopen Energia"};
     return wb;
   }
@@ -728,7 +863,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
   var REL_CSS = "*{box-sizing:border-box}body{margin:0;color:#1E2533;font:10.5px/1.4 \"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
     "header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid #1F3864;padding-bottom:6px;margin-bottom:10px}" +
     ".marca{font-size:16px;font-weight:700;color:#1F3864;letter-spacing:.3px}.tit{font-size:13px;font-weight:600;margin-top:2px}.data{color:#5B6577;text-align:right;white-space:nowrap}" +
-    "h2{font-size:12.5px;color:#1F3864;margin:12px 0 6px;page-break-after:avoid}" +
+    "h2{font-size:12.5px;color:#1F3864;margin:12px 0 6px;page-break-after:avoid}h3{font-size:11px;color:#1F3864;margin:8px 0 4px;page-break-after:avoid}ul.ben{margin:4px 0 8px;padding-left:18px}ul.ben li{margin:2px 0}" +
     "table{border-collapse:collapse;width:100%;margin:4px 0 8px}th,td{border:1px solid #9AA5B8;padding:3px 5px;vertical-align:top;text-align:left}" +
     "th{background:#E8EDF5;font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr{page-break-inside:avoid}" +
     "tr.grp td{background:#F1F4F9;font-weight:600;color:#1F3864}tr.tot td,tr.atual td{font-weight:600}.nota{color:#5B6577;font-size:9.5px;margin:4px 0}" +
@@ -745,9 +880,13 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
   }
   function pdfHtml(U) {
     var quando = agora(), corpo = "";
-    secoes(U).forEach(function (s) {
+    secoes(U, true).forEach(function (s) {
       corpo += "<h2>" + esc(s.tit) + "</h2>";
-      s.blocos.forEach(function (b) { corpo += relTabela(b.cab, b.linhas); if (b.nota) corpo += '<p class="nota">' + esc(b.nota) + "</p>"; });
+      s.blocos.forEach(function (b) {
+        if (b.tit) corpo += "<h3>" + esc(b.tit) + "</h3>";
+        if (b.lista) corpo += '<ul class="ben">' + b.lista.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+        if (b.linhas) corpo += relTabela(b.cab, b.linhas);
+        if (b.nota) corpo += '<p class="nota">' + esc(b.nota) + "</p>"; });
     });
     return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Proposta de Asset Management</title><style>' + REL_CSS + "</style></head><body>" +
       '<header><div><div class="marca">Thopen Energia</div><div class="tit">Proposta de Asset Management</div><div class="nota">' + esc((U.usina || "Usina") + (U.dist ? "; " + U.dist : "")) +
@@ -755,7 +894,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
       '<div class="rod">Estimativa gerada em ' + esc(quando) + " com tarifas da vigência atual da ANEEL; não é garantia de resultado.</div></body></html>";
   }
   // trava leve: o PDF ao gerador nao pode levar termos de analise interna
-  var GER_PROIBIDO = /margem|G&A|break-even|resultado da Thopen/i;
+  var GER_PROIBIDO = /margem|G&A|break-even|resultado da Thopen|uso interno/i;
   function gerLimpo(html) {
     var t = html.split(esc(U.usina || "\u0000")).join(" ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ")
       .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -785,7 +924,7 @@ td.neg{color:var(--vermelho);font-weight:600;background:#FDECEA}
     if (id === "f-dist-sel" || id === "f-gd" || id === "f-ano" || id === "f-base") aplicaTarifa();
     grava(); renderAux(); calcula();
   }
-  CAMPOS.forEach(function (id) { $(id).addEventListener("input", aoDigitar); $(id).addEventListener("change", aoDigitar); });
+  CAMPOS.concat(BEN, [BEN_EXTRA]).forEach(function (id) { $(id).addEventListener("input", aoDigitar); $(id).addEventListener("change", aoDigitar); });
   $("b-limpar").addEventListener("click", function () {
     if (!confirm("Limpar todas as premissas deste navegador?")) return;
     aplica(null); try { localStorage.removeItem(CHAVE); } catch (e) {} aoDigitar();

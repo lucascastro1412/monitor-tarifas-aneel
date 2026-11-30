@@ -962,3 +962,81 @@ def test_simples_pagina_comissao_e_sem_economia_vs_tarifa_cheia():
     assert '"f-compag": "g"' in re.search(r"var SEL = \{(.*?)\};", h).group(1)
     rx = re.compile(re.search(r"var GER_PROIBIDO = /(.+?)/i;", h).group(1), re.I)
     assert not rx.search("Fee líquido da Thopen") and not rx.search("Comissão de parceiro")
+
+
+# ---------------- beneficios para o Gerador (valores inventados)
+
+def test_beneficio_fiscal_kwh_definicao_do_painel():
+    assert am.beneficio_fiscal_kwh(0.90, 0.40, 0.30) == pytest.approx(0.20)               # GD I: sem Fio B
+    assert am.beneficio_fiscal_kwh(0.80, 0.40, 0.30, 0.06) == pytest.approx(0.16)         # GD II: (TUSD + TE - Fio B)
+
+
+@pytest.mark.parametrize("pagador", ["gerador", "thopen"])
+def test_beneficio_fiscal_parte_do_gerador(pagador):
+    bf, d, i, p, cp = 60.0, 0.15, 0.10, 0.05, 0.02
+    b = am.beneficio_fiscal_gerador(bf, d, i, p, cp, pagador)
+    esperado = bf * (1 - d) * (1 - i) - p * bf * (1 - d) - (cp * bf * (1 - d) if pagador == "gerador" else 0.0)
+    assert b["gerador"] == pytest.approx(esperado)
+    assert b["total"] == bf and b["fee"] == pytest.approx(p * bf * (1 - d))
+    # coerente com a cascata: o Gerador perde exatamente essa parte se o credito nao tivesse o beneficio fiscal
+    com_bf = _cs(credito=300.0, comissao_pct=cp, comissao_pagador=pagador)
+    sem_bf = _cs(credito=300.0 - bf, comissao_pct=cp, comissao_pagador=pagador)
+    assert com_bf["gerador"] - sem_bf["gerador"] == pytest.approx(b["gerador"])
+    with pytest.raises(ValueError):
+        am.beneficio_fiscal_gerador(bf, d, i, p, cp, "outro")
+
+
+def test_beneficios_fee_constante_e_upside_por_pp():
+    s = am.sensibilidade_inadimplencia(300.0, 0.15, 50.0, 0.05, 10.0, canal=4.0)
+    assert s[0]["fee"] == pytest.approx(s[-1]["fee"])                          # 0% e 25%: mesmo fee
+    base, menos = _cs(inadimplencia=0.10), _cs(inadimplencia=0.09)
+    ind = am.beneficios_gerador(base, ativos=800.0)
+    assert ind["ganho_pp"] == pytest.approx(menos["gerador"] - base["gerador"])
+    assert ind["ganho_pp"] == pytest.approx(0.01 * (255.0 + 50.0))
+    assert ind["ganho_pp_usina"] == pytest.approx(ind["ganho_pp"] * 800.0)
+    assert ind["participacao_gerador"] == pytest.approx(base["gerador"] / base["arrecadacao"])
+    assert ind["participacao_fee"] == pytest.approx(base["fee"] / base["arrecadacao"])
+    assert am.beneficios_gerador(base)["ganho_pp_usina"] is None
+
+
+def test_beneficios_ganho_com_reajuste():
+    pr = am.projecao_simples(300.0, 0.15, 50.0, 0.10, 0.05, 10.0, anos=3, reaj_tarifa=0.05, clientes=100)
+    assert am.ganho_reajuste(pr) == pytest.approx(pr["total_gerador"] - 3 * pr["anos"][0]["gerador"])
+    assert am.ganho_reajuste(pr) > 0
+    fixo = am.projecao_simples(300.0, 0.15, 50.0, 0.10, 0.05, 10.0, anos=3, clientes=100)
+    assert am.ganho_reajuste(fixo) == pytest.approx(0.0)
+
+
+def test_simples_pagina_secao_beneficios_e_caixas():
+    h = _simples()
+    assert "—" not in h and "–" not in h
+    for t in ('id="s-ben"', "Benefícios para o Gerador", "O que o Gerador recebe", "Por que fechar neste modelo",
+              'id="f-bextra"', 'nome: "Benefícios ao Gerador"', "A Thopen não fica com parte do benefício fiscal: ele permanece no resultado do Gerador",
+              "o custo de gestão não cresce com a inadimplência", "Gestão completa da comercialização", "Conformidade regulatória",
+              "Desconto ao cliente com faixa pré-acordada"):
+        assert t in h, t
+    for k in range(1, 9):
+        assert re.search(r'<input type="checkbox" id="f-b%d" checked>' % k, h), k
+    assert re.search(r"<textarea[^>]*>\s*</textarea>", h)                       # texto livre vazio por padrao
+    # cenario versao 6: caixas e texto livre salvos; ausentes = padrao (marcado, vazio)
+    assert "versao: 6" in h and 'var BEN = ["f-b1"' in h and 'BEN_EXTRA = "f-bextra"' in h
+    assert '$(id).checked = !(x === "0" || x === 0 || x === false)' in h
+
+
+def test_simples_material_do_gerador_sem_comissao_paga_pela_thopen():
+    h = _simples()
+    assert 'function comVis(U, ext) { return temCom(U) && !(ext && U.Q.cq === "t"); }' in h
+    assert "function liqVis(U, ext) { return projLiq(U) && !ext; }" in h
+    # PDF e Excel usam o material do gerador (ext = true); a tela usa false e marca "uso interno"
+    assert "secoes(U, true).forEach(function (s) { XLSX" in h
+    assert re.search(r"function pdfHtml\(U\) \{[^}]*secoes\(U, true\)", h)
+    assert "secoes(U)" not in h and "secoes(U, false)" not in h
+    sec = re.search(r"function secoes\(U, ext\) \{(.*?)\n  \}", h, re.S).group(1)
+    for f in ("premLinhas(U, ext)", "kwhLinhas(U, ext)", "cascLinhas(U, ext)", "projCab(U, ext)", "projLinhas(U, ext)",
+              "sensCab(U, ext)", "sensLinhas(U, ext)", "!(ext && c.interno)"):
+        assert f in sec, f
+    for corpo in ("kwhLinhas", "cascLinhas", "projLinhas", "sensLinhas"):
+        fn = re.search(r"function " + corpo + r"\(U, ext\) \{(.*?)\n  \}", h, re.S).group(1)
+        assert "if (temCom(U))" not in fn and "projLiq(U)" not in fn, corpo
+    rx = re.compile(re.search(r"var GER_PROIBIDO = /(.+?)/i;", h).group(1), re.I)
+    assert rx.search("uso interno") and not rx.search("Benefício fiscal que fica com o Gerador")
