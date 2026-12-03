@@ -1,15 +1,6 @@
 {
-  "assinatura_painel": "b09e37426ff24f94bfe0050a1e6cc874db728c14",
-  "avisos_fonte": [
-    "tarifas_b3: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_tarifas_b3.csv (last_modified 2026-11-27T10:04:16.915079, baixado em 2026-11-27)",
-    "tarifas_grupo_a: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_tarifas_grupo_a.csv (last_modified 2026-11-27T10:04:16.915079, baixado em 2026-11-27)",
-    "fiob_2024: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_2024.csv (last_modified 2026-11-21T05:44:39.975486, baixado em 2026-11-24)",
-    "fiob_a_2024: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_a_2024.csv (last_modified 2026-11-21T05:44:39.975486, baixado em 2026-11-24)",
-    "fiob_2025: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_2025.csv (last_modified 2026-11-27T05:40:55.546335, baixado em 2026-11-27)",
-    "fiob_a_2025: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_a_2025.csv (last_modified 2026-11-27T05:40:55.546335, baixado em 2026-11-27)",
-    "fiob_2026: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_2026.csv (last_modified 2026-11-27T05:40:39.511083, baixado em 2026-11-27)",
-    "fiob_a_2026: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_a_2026.csv (last_modified 2026-11-27T05:40:39.511083, baixado em 2026-11-27)"
-  ],
+  "assinatura_painel": "a886f8acef92530470ad45f33e09c486fada86f5",
+  "avisos_fonte": [],
   "distribuidoras_grupo_a": {
     "A3 Azul": 49,
     "A4 Azul": 114,
@@ -27,8 +18,8 @@
   "linhas": {
     "fiob_b3": 400,
     "fiob_grupo_a": 2692,
-    "tarifa_b3": 2752,
-    "tarifa_grupo_a": 14687
+    "tarifa_b3": 2762,
+    "tarifa_grupo_a": 14742
   },
   "linhas_fiob_por_ano_vigencia": {
     "2026": 400
@@ -49,20 +40,20 @@
       "size": 6888797
     },
     "fiob_2025": {
-      "baixado_em": "2026-11-27",
+      "baixado_em": "2026-12-03",
       "inicio_min": "2026-01-01",
-      "last_modified": "2026-11-27T05:40:55.546335",
+      "last_modified": "2026-12-02T05:34:09.528570",
       "linhas": 210,
       "resource_id": "2a7a5364-8bd7-4464-9c56-587d77329447",
-      "size": 30223199
+      "size": 27018075
     },
     "fiob_2026": {
-      "baixado_em": "2026-11-27",
+      "baixado_em": "2026-12-03",
       "inicio_min": "2026-01-01",
-      "last_modified": "2026-11-27T05:40:39.511083",
+      "last_modified": "2026-12-02T05:37:02.214513",
       "linhas": 188,
       "resource_id": "59c32c89-8e86-4122-a7cf-a0d5fa9d0ff5",
-      "size": 13269774
+      "size": 11806464
     },
     "fiob_a_2024": {
       "baixado_em": "2026-11-24",
@@ -74,42 +65,42 @@
       "subgrupos": "A4,A3"
     },
     "fiob_a_2025": {
-      "baixado_em": "2026-11-27",
+      "baixado_em": "2026-12-03",
       "inicio_min": "2026-01-01",
-      "last_modified": "2026-11-27T05:40:55.546335",
+      "last_modified": "2026-12-02T05:34:09.528570",
       "linhas": 1401,
       "resource_id": "2a7a5364-8bd7-4464-9c56-587d77329447",
-      "size": 30223199,
+      "size": 27018075,
       "subgrupos": "A4,A3"
     },
     "fiob_a_2026": {
-      "baixado_em": "2026-11-27",
+      "baixado_em": "2026-12-03",
       "inicio_min": "2026-01-01",
-      "last_modified": "2026-11-27T05:40:39.511083",
+      "last_modified": "2026-12-02T05:37:02.214513",
       "linhas": 1274,
       "resource_id": "59c32c89-8e86-4122-a7cf-a0d5fa9d0ff5",
-      "size": 13269774,
+      "size": 11806464,
       "subgrupos": "A4,A3"
     },
     "tarifas_b3": {
-      "baixado_em": "2026-11-27",
-      "last_modified": "2026-11-27T10:04:16.915079",
-      "linhas": 2752,
+      "baixado_em": "2026-12-03",
+      "last_modified": "2026-12-03T10:02:00.609691",
+      "linhas": 2762,
       "resource_id": "9af99ef4-376a-4493-a075-5e48ab4da51b",
-      "size": 1696227
+      "size": 1686813
     },
     "tarifas_grupo_a": {
-      "baixado_em": "2026-11-27",
+      "baixado_em": "2026-12-03",
       "inicio_min": "2016-01-01",
-      "last_modified": "2026-11-27T10:04:16.915079",
-      "linhas": 14687,
+      "last_modified": "2026-12-03T10:02:00.609691",
+      "linhas": 14742,
       "resource_id": "9af99ef4-376a-4493-a075-5e48ab4da51b",
-      "size": 1696227,
+      "size": 1686813,
       "subgrupos": "A4,A3"
     }
   },
-  "ultima_verificacao": "2026-12-02",
-  "ultima_vigencia_b3": "2026-11-22",
+  "ultima_verificacao": "2026-12-03",
+  "ultima_vigencia_b3": "2026-11-30",
   "ultima_vigencia_fiob": "2026-11-22",
-  "ultima_vigencia_grupo_a": "2026-11-22"
+  "ultima_vigencia_grupo_a": "2026-11-30"
 }
