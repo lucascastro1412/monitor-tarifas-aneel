@@ -1,5 +1,5 @@
 {
- "baixado_em": "2026-12-03",
+ "baixado_em": "2026-12-04",
  "fonte": "Banco Central do Brasil, SGS serie 433 (IPCA, variacao % mensal)",
  "mensal": {
   "2010-01": 0.75,
@@ -205,6 +205,6 @@
   "2026-09": 0.82,
   "2026-10": 0.14
  },
- "ultima_tentativa": "2026-12-03",
+ "ultima_tentativa": "2026-12-04",
  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados"
 }
