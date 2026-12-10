@@ -1,11 +1,11 @@
 {
-  "gerado_em": "2026-12-09T07:30:12-03:00",
+  "gerado_em": "2026-12-10T07:30:10-03:00",
   "mes_ref_inicio": "2026-10",
   "mes_ref_fim": "2026-12",
   "mes_ref_inicio_estendida": "2026-07",
   "janela_meses": 3,
   "janela_estendida_meses": 6,
-  "n_faturas": 130654,
+  "n_faturas": 131453,
   "n_distribuidoras": 29,
   "origem": "faturas de UCs consumidoras da base Thopen (agregado por distribuidora)"
 }
