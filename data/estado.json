@@ -1,5 +1,5 @@
 {
-  "assinatura_painel": "a45d60ea2375b8aeeb07246c0872cf82a5eb7f66",
+  "assinatura_painel": "3e8ba24c81bcd5818f9b71a11f6f1f3feb0f50fd",
   "avisos_fonte": [],
   "distribuidoras_grupo_a": {
     "A3 Azul": 49,
@@ -40,12 +40,12 @@
       "size": 6912944
     },
     "fiob_2025": {
-      "baixado_em": "2026-12-19",
+      "baixado_em": "2026-12-20",
       "inicio_min": "2026-01-01",
-      "last_modified": "2026-12-18T05:29:51.514017",
+      "last_modified": "2026-12-20T09:31:46.222527",
       "linhas": 210,
       "resource_id": "2a7a5364-8bd7-4464-9c56-587d77329447",
-      "size": 16105638
+      "size": 31101944
     },
     "fiob_2026": {
       "baixado_em": "2026-12-19",
@@ -65,12 +65,12 @@
       "subgrupos": "A4,A3"
     },
     "fiob_a_2025": {
-      "baixado_em": "2026-12-19",
+      "baixado_em": "2026-12-20",
       "inicio_min": "2026-01-01",
-      "last_modified": "2026-12-18T05:29:51.514017",
+      "last_modified": "2026-12-20T09:31:46.222527",
       "linhas": 1401,
       "resource_id": "2a7a5364-8bd7-4464-9c56-587d77329447",
-      "size": 16105638,
+      "size": 31101944,
       "subgrupos": "A4,A3"
     },
     "fiob_a_2026": {
@@ -83,23 +83,23 @@
       "subgrupos": "A4,A3"
     },
     "tarifas_b3": {
-      "baixado_em": "2026-12-19",
-      "last_modified": "2026-12-19T10:13:56.732708",
+      "baixado_em": "2026-12-20",
+      "last_modified": "2026-12-20T10:05:46.003382",
       "linhas": 2768,
       "resource_id": "9af99ef4-376a-4493-a075-5e48ab4da51b",
-      "size": 1689600
+      "size": 1680838
     },
     "tarifas_grupo_a": {
-      "baixado_em": "2026-12-19",
+      "baixado_em": "2026-12-20",
       "inicio_min": "2016-01-01",
-      "last_modified": "2026-12-19T10:13:56.732708",
+      "last_modified": "2026-12-20T10:05:46.003382",
       "linhas": 14787,
       "resource_id": "9af99ef4-376a-4493-a075-5e48ab4da51b",
-      "size": 1689600,
+      "size": 1680838,
       "subgrupos": "A4,A3"
     }
   },
-  "ultima_verificacao": "2026-12-19",
+  "ultima_verificacao": "2026-12-20",
   "ultima_vigencia_b3": "2026-12-12",
   "ultima_vigencia_fiob": "2026-12-12",
   "ultima_vigencia_grupo_a": "2026-12-12"
