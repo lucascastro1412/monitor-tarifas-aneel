@@ -1,6 +1,15 @@
 {
-  "assinatura_painel": "fcb2a5d73a790bed6a0895a9dd7e0efd5c239b5b",
-  "avisos_fonte": [],
+  "assinatura_painel": "c37e8c82cd768f07352a26386c66f09e015eb873",
+  "avisos_fonte": [
+    "tarifas_b3: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_tarifas_b3.csv (last_modified 2026-12-25T10:01:38.352709, baixado em 2026-12-25)",
+    "tarifas_grupo_a: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_tarifas_grupo_a.csv (last_modified 2026-12-25T10:01:38.352709, baixado em 2026-12-25)",
+    "fiob_2024: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_2024.csv (last_modified 2026-12-20T11:12:29.424014, baixado em 2026-12-21)",
+    "fiob_a_2024: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_a_2024.csv (last_modified 2026-12-20T11:12:29.424014, baixado em 2026-12-21)",
+    "fiob_2025: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_2025.csv (last_modified 2026-12-25T05:20:36.191200, baixado em 2026-12-25)",
+    "fiob_a_2025: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_a_2025.csv (last_modified 2026-12-25T05:20:36.191200, baixado em 2026-12-25)",
+    "fiob_2026: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_2026.csv (last_modified 2026-12-25T05:22:32.116574, baixado em 2026-12-25)",
+    "fiob_a_2026: falha ao atualizar (package_show indisponivel); usado o recorte salvo recorte_fiob_a_2026.csv (last_modified 2026-12-25T05:22:32.116574, baixado em 2026-12-25)"
+  ],
   "distribuidoras_grupo_a": {
     "A3 Azul": 49,
     "A4 Azul": 114,
@@ -99,7 +108,7 @@
       "subgrupos": "A4,A3"
     }
   },
-  "ultima_verificacao": "2026-12-25",
+  "ultima_verificacao": "2026-12-26",
   "ultima_vigencia_b3": "2026-12-12",
   "ultima_vigencia_fiob": "2026-12-12",
   "ultima_vigencia_grupo_a": "2026-12-12"
