@@ -1,5 +1,5 @@
 {
-  "assinatura_painel": "08c51ab6c07ec268d3ac5d4e1e3bd8f8888780f5",
+  "assinatura_painel": "94cc81c5d014caa678ddcc95c94899dd7c61a2fd",
   "avisos_fonte": [],
   "distribuidoras_grupo_a": {
     "A3 Azul": 49,
@@ -83,23 +83,23 @@
       "subgrupos": "A4,A3"
     },
     "tarifas_b3": {
-      "baixado_em": "2026-12-28",
-      "last_modified": "2026-12-28T10:01:32.438609",
+      "baixado_em": "2026-12-30",
+      "last_modified": "2026-12-30T10:01:21.564649",
       "linhas": 2768,
       "resource_id": "9af99ef4-376a-4493-a075-5e48ab4da51b",
-      "size": 1689980
+      "size": 1705369
     },
     "tarifas_grupo_a": {
-      "baixado_em": "2026-12-28",
+      "baixado_em": "2026-12-30",
       "inicio_min": "2016-01-01",
-      "last_modified": "2026-12-28T10:01:32.438609",
+      "last_modified": "2026-12-30T10:01:21.564649",
       "linhas": 14787,
       "resource_id": "9af99ef4-376a-4493-a075-5e48ab4da51b",
-      "size": 1689980,
+      "size": 1705369,
       "subgrupos": "A4,A3"
     }
   },
-  "ultima_verificacao": "2026-12-28",
+  "ultima_verificacao": "2026-12-30",
   "ultima_vigencia_b3": "2026-12-12",
   "ultima_vigencia_fiob": "2026-12-12",
   "ultima_vigencia_grupo_a": "2026-12-12"
